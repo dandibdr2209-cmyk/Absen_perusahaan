@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbsenKita - Laporan Kehadiran Karyawan PT. Badar Jaya</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- html2pdf.js CDN (For PDF Download) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h2>AbsenKita</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <button class="menu-item active" data-tab="dashboard">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="menu-item" data-tab="absensi">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span>Log Absensi</span>
+                </button>
+                <button class="menu-item" data-tab="karyawan">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Karyawan</span>
+                </button>
+                <button class="menu-item" data-tab="struk">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>Laporan Cetak</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="btn-export-json" class="btn btn-outline btn-block">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Ekspor Data</span>
+                </button>
+                <button id="btn-trigger-import" class="btn btn-outline btn-block mt-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Impor Data</span>
+                </button>
+                <input type="file" id="import-file-input" accept=".json" style="display: none;">
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-info">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="current-datetime">Senin, 22 Juni 2026 | 11:40</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="btn-quick-absen">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                        <span>Absen Sekarang</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Panel -->
+            <div class="content-body">
+
+                <!-- TAB 1: DASHBOARD -->
+                <section id="tab-dashboard" class="tab-panel active">
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-indigo">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Total Karyawan</span>
+                                <h3 id="stat-total-karyawan">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-emerald">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Hadir Hari Ini</span>
+                                <h3 id="stat-hadir">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-amber">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Sakit / Izin</span>
+                                <h3 id="stat-sakit-izin">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-rose">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Belum Absen</span>
+                                <h3 id="stat-belum-absen">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Layout: Left Column & Right Column -->
+                    <div class="grid-2col">
+                        <!-- Main Left Column -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h2 class="panel-title">Siapa yang Belum Absen?</h2>
+                                <span class="badge bg-rose" id="badge-belum-absen-count">0 Orang</span>
+                            </div>
+                            <div class="panel-body">
+                                <div id="container-belum-absen" class="employee-list-minimal">
+                                    <!-- Dynamic list of employees who have not checked in -->
+                                    <div class="empty-state">
+                                        <div class="empty-icon text-emerald">✓</div>
+                                        <p>Hebat! Semua karyawan telah absen hari ini.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column (Quick Actions & Attendance Rate) -->
+                        <div class="flex-column gap-4">
+                            <!-- Visual Progress Card -->
+                            <div class="panel bg-gradient-indigo text-white">
+                                <div class="panel-body flex-row justify-between items-center">
+                                    <div>
+                                        <h3 class="text-lg font-bold">Rasio Kehadiran</h3>
+                                        <p class="text-xs opacity-75 mt-1">Persentase kehadiran karyawan hari ini</p>
+                                        <div class="text-3xl font-extrabold mt-3" id="attendance-percentage">0%</div>
+                                    </div>
+                                    <div class="progress-ring-container">
+                                        <svg class="progress-ring" width="80" height="80">
+                                            <circle class="progress-ring-circle-bg" stroke="rgba(255,255,255,0.15)" stroke-width="6" fill="transparent" r="32" cx="40" cy="40"/>
+                                            <circle id="progress-ring-value" class="progress-ring-circle" stroke="white" stroke-width="6" fill="transparent" r="32" cx="40" cy="40" stroke-dasharray="201.06" stroke-dashoffset="201.06"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Absen Form Panel -->
+                            <div id="quick-absen-panel" class="panel">
+                                <div class="panel-header">
+                                    <h2 class="panel-title">Catat Absensi Baru</h2>
+                                </div>
+                                <div class="panel-body">
+                                    <form id="form-quick-absen">
+                                        <div class="form-group">
+                                            <label for="select-karyawan">Pilih Karyawan</label>
+                                            <select id="select-karyawan" required>
+                                                <option value="" disabled selected>-- Pilih Karyawan --</option>
+                                                <!-- Dynamic options -->
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Status Kehadiran</label>
+                                            <div class="radio-group">
+                                                <label class="radio-label">
+                                                    <input type="radio" name="status-kehadiran" value="Hadir" checked>
+                                                    <span class="radio-custom bg-emerald"></span>
+                                                    <span>Hadir</span>
+                                                </label>
+                                                <label class="radio-label">
+                                                    <input type="radio" name="status-kehadiran" value="Sakit">
+                                                    <span class="radio-custom bg-amber"></span>
+                                                    <span>Sakit</span>
+                                                </label>
+                                                <label class="radio-label">
+                                                    <input type="radio" name="status-kehadiran" value="Izin">
+                                                    <span class="radio-custom bg-blue"></span>
+                                                    <span>Izin</span>
+                                                </label>
+                                                <label class="radio-label">
+                                                    <input type="radio" name="status-kehadiran" value="Alpa">
+                                                    <span class="radio-custom bg-rose"></span>
+                                                    <span>Alpa</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="absen-keterangan">Keterangan / Catatan (Opsional)</label>
+                                            <input type="text" id="absen-keterangan" placeholder="Alasan sakit, izin, terlambat, dll.">
+                                        </div>
+                                        <button type="submit" class="btn btn-indigo btn-block mt-4">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                            <span>Simpan Kehadiran</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: LOG ABSENSI -->
+                <section id="tab-absensi" class="tab-panel">
+                    <div class="panel">
+                        <div class="panel-header justify-between">
+                            <h2 class="panel-title">Daftar Kehadiran Hari Ini</h2>
+                            <div class="flex-row gap-2">
+                                <input type="text" id="search-log" placeholder="Cari nama atau NIP..." class="form-control-sm">
+                                <button id="btn-reset-logs" class="btn btn-outline-rose btn-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                                    <span>Reset Hari Ini</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="table-responsive">
+                                <table class="table" id="table-logs">
+                                    <thead>
+                                        <tr>
+                                            <th>NIP</th>
+                                            <th>Nama Karyawan</th>
+                                            <th>Jabatan</th>
+                                            <th>Waktu Log</th>
+                                            <th>Status</th>
+                                            <th>Keterangan</th>
+                                            <th class="text-right">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-logs">
+                                        <!-- Dynamic attendance logs -->
+                                        <tr>
+                                            <td colspan="7" class="text-center py-8 opacity-50">Belum ada data absensi tercatat hari ini.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: MANAJEMEN KARYAWAN -->
+                <section id="tab-karyawan" class="tab-panel">
+                    <div class="grid-3col">
+                        <!-- Left Panel: Tambah Karyawan Form -->
+                        <div class="panel col-span-1">
+                            <div class="panel-header">
+                                <h2 class="panel-title" id="form-karyawan-title">Tambah Karyawan Baru</h2>
+                            </div>
+                            <div class="panel-body">
+                                <form id="form-karyawan">
+                                    <input type="hidden" id="karyawan-edit-id">
+                                    <div class="form-group">
+                                        <label for="karyawan-nip">NIP (Nomor Induk Pegawai)</label>
+                                        <input type="text" id="karyawan-nip" required placeholder="Contoh: K-001" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="karyawan-nama">Nama Lengkap</label>
+                                        <input type="text" id="karyawan-nama" required placeholder="Contoh: John Doe" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="karyawan-jabatan">Jabatan</label>
+                                        <input type="text" id="karyawan-jabatan" required placeholder="Contoh: Staff IT, HRD, Manajer" class="form-control">
+                                    </div>
+                                    <div class="flex-row gap-2 mt-4">
+                                        <button type="submit" id="btn-submit-karyawan" class="btn btn-indigo flex-grow">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                                            <span>Tambah</span>
+                                        </button>
+                                        <button type="button" id="btn-cancel-karyawan" class="btn btn-outline" style="display: none;">Batal</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Tabel Daftar Karyawan -->
+                        <div class="panel col-span-2">
+                            <div class="panel-header justify-between">
+                                <h2 class="panel-title">Daftar Karyawan Terdaftar</h2>
+                                <span class="badge bg-indigo" id="badge-total-karyawan">0 Orang</span>
+                            </div>
+                            <div class="panel-body">
+                                <div class="table-responsive">
+                                    <table class="table" id="table-karyawan">
+                                        <thead>
+                                            <tr>
+                                                <th>NIP</th>
+                                                <th>Nama Karyawan</th>
+                                                <th>Jabatan</th>
+                                                <th class="text-right">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbody-karyawan">
+                                            <!-- Dynamic employees list -->
+                                            <tr>
+                                                <td colspan="4" class="text-center py-8 opacity-50">Belum ada karyawan terdaftar. Tambahkan di form sebelah kiri.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: STRUK HARIAN -->
+                <section id="tab-struk" class="tab-panel">
+                    <div class="struk-page-layout">
+                        <!-- Left Panel: Controls -->
+                        <div class="panel flex-column gap-4">
+                            <div class="panel-header">
+                                <h2 class="panel-title">Generator Laporan Harian</h2>
+                            </div>
+                            <div class="panel-body flex-column gap-4">
+                                <div class="form-group">
+                                    <label for="filter-struk-tanggal">Pilih Tanggal Laporan</label>
+                                    <input type="date" id="filter-struk-tanggal" class="form-control">
+                                </div>
+                                <div class="alert alert-info">
+                                    <strong>Tentang Laporan Harian:</strong>
+                                    <p>Laporan ini berisi rangkuman absensi harian secara visual untuk tanggal yang dipilih. Berisi daftar karyawan yang belum absen dan rekapan detail output keseluruhan.</p>
+                                </div>
+                                <div class="flex-column gap-2 mt-2">
+                                    <button id="btn-cetak-struk" class="btn btn-indigo btn-block">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                                        <span>Cetak Laporan Kehadiran</span>
+                                    </button>
+                                    <button id="btn-unduh-pdf" class="btn btn-primary btn-block">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                        <span>Unduh Laporan PDF</span>
+                                    </button>
+                                    <button id="btn-unduh-struk" class="btn btn-outline btn-block">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                        <span>Unduh File Laporan (.txt)</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Struk Receipt Visualization -->
+                        <div class="receipt-container">
+                            <div class="receipt-paper" id="printable-receipt">
+                                <div class="receipt-header">
+                                    <h3 class="receipt-logo">PT. BADAR JAYA</h3>
+                                    <p class="receipt-sub">Gedung Badar Tower Lt. 5, Jakarta</p>
+                                    <p class="receipt-sub">Telp: (021) 555-0999 | Email: info@badarjaya.co.id</p>
+                                    <div class="receipt-divider"></div>
+                                    <h4 class="receipt-title">LAPORAN KEHADIRAN HARIAN</h4>
+                                    <p id="receipt-date" class="receipt-meta">TANGGAL LAPORAN: 22-06-2026</p>
+                                    <p id="receipt-time" class="receipt-meta">TANGGAL CETAK : 22-06-2026 | 11:40 WIB</p>
+                                </div>
+
+                                <div class="receipt-divider"></div>
+
+                                <div class="receipt-section">
+                                    <h5 class="receipt-sec-title">RINGKASAN STATISTIK</h5>
+                                    <div class="receipt-row">
+                                        <span>TOTAL KARYAWAN</span>
+                                        <span id="receipt-stat-total" class="font-bold">12</span>
+                                    </div>
+                                    <div class="receipt-row">
+                                        <span>HADIR</span>
+                                        <span id="receipt-stat-hadir" class="font-bold">8</span>
+                                    </div>
+                                    <div class="receipt-row">
+                                        <span>SAKIT</span>
+                                        <span id="receipt-stat-sakit" class="font-bold">1</span>
+                                    </div>
+                                    <div class="receipt-row">
+                                        <span>IZIN</span>
+                                        <span id="receipt-stat-izin" class="font-bold">1</span>
+                                    </div>
+                                    <div class="receipt-row">
+                                        <span>ALPA</span>
+                                        <span id="receipt-stat-alpa" class="font-bold">0</span>
+                                    </div>
+                                    <div class="receipt-row">
+                                        <span>BELUM ABSEN</span>
+                                        <span id="receipt-stat-belum" class="font-bold">2</span>
+                                    </div>
+                                </div>
+
+                                <div class="receipt-divider"></div>
+
+                                <div class="receipt-section">
+                                    <h5 class="receipt-sec-title">BELUM ABSEN HARI INI</h5>
+                                    <div id="receipt-list-belum">
+                                        <!-- Dynamic receipt rows -->
+                                        <div class="receipt-row opacity-75">
+                                            <span>- K-011 Rudi Hartono</span>
+                                            <span>Staff</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="receipt-divider"></div>
+
+                                <div class="receipt-section">
+                                    <h5 class="receipt-sec-title">OUTPUT KESELURUHAN (LOG)</h5>
+                                    <div class="receipt-table-header">
+                                        <span>NAMA (NIP)</span>
+                                        <span>JAM</span>
+                                        <span class="text-right">STS</span>
+                                    </div>
+                                    <div class="receipt-table-divider"></div>
+                                    <div id="receipt-list-semua">
+                                        <!-- Dynamic receipt entries -->
+                                        <div class="receipt-table-row">
+                                            <span>Rahmat Yusuf (K-001)</span>
+                                            <span>07:54</span>
+                                            <span class="text-right">H</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="receipt-divider"></div>
+
+                                <div class="receipt-footer">
+                                    <div class="receipt-footer-doc">
+                                        <div class="doc-metadata">
+                                            <span>KODE DOKUMEN: <b id="receipt-barcode-number">ABS-20260622-12</b></span>
+                                        </div>
+                                        <div class="signature-section">
+                                            <p class="sig-city">Morotai, <span id="signature-date">22 Juni 2026</span></p>
+                                            <p class="sig-title">Mengetahui,</p>
+                                            <div class="sig-space"></div>
+                                            <p class="sig-name"><b>Bahtiar Dzikrul Redjeb</b></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Alert / Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Javascript Logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>
