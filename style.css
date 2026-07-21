@@ -55,6 +55,50 @@ body.light-theme ::-webkit-scrollbar-thumb:hover {
     background: rgba(0, 0, 0, 0.2);
 }
 
+/* Light Theme Overrides for Inputs & Form Controls */
+body.light-theme .form-control,
+body.light-theme select,
+body.light-theme input[type="text"],
+body.light-theme input[type="date"],
+body.light-theme input[type="time"] {
+    background-color: #ffffff;
+    color: #0f172a;
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .form-control:focus,
+body.light-theme select:focus,
+body.light-theme input[type="text"]:focus,
+body.light-theme input[type="date"]:focus,
+body.light-theme input[type="time"]:focus {
+    border-color: var(--color-indigo);
+    background-color: #ffffff;
+}
+
+/* Light Theme Overrides for Buttons & Tables */
+body.light-theme .btn-outline {
+    border-color: rgba(0, 0, 0, 0.15);
+    color: #475569;
+}
+
+body.light-theme .btn-outline:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+    color: #0f172a;
+}
+
+body.light-theme .table tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+body.light-theme .radio-label {
+    background-color: rgba(0, 0, 0, 0.01);
+    border-color: rgba(0, 0, 0, 0.08);
+    color: #0f172a;
+}
+
+body.light-theme .radio-label:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+}
 
 /* ==========================================
    BASE & RESET
@@ -1067,6 +1111,8 @@ input[type="date"]:focus {
     /* Hide non-printing interface panels */
     .sidebar,
     .main-header,
+    .mobile-top-bar,
+    .mobile-bottom-nav,
     .struk-page-layout > :first-child,
     .toast-container,
     .header-actions,
@@ -1255,6 +1301,7 @@ input[type="date"]:focus {
         border-top: 1px solid #000000 !important;
         padding-top: 3px !important;
     }
+<<<<<<< HEAD
 }
 
 /* ==========================================
@@ -1516,4 +1563,6 @@ body:not(.light-theme) .moon-icon {
         font-size: 0.8rem !important;
         white-space: nowrap; /* Keep table clean and scrollable */
     }
+=======
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
 }

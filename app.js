@@ -3,21 +3,32 @@
 // ==========================================
 
 const DEFAULT_EMPLOYEES = [
+<<<<<<< HEAD
     { id: "e1", nip: "K-001", name: "Budi Santoso", role: "Manager IT" },
     { id: "e2", nip: "K-002", name: "Siti Rahmawati", role: "HR Specialist" },
     { id: "e3", nip: "K-003", name: "Aditya Pratama", role: "Software Engineer" },
     { id: "e4", nip: "K-004", name: "Dewi Lestari", role: "UI/UX Designer" },
     { id: "e5", nip: "K-005", name: "Rian Hidayat", role: "Staff Keuangan" }
+=======
+    { id: "e1", nip: "K-001", name: "Rahmat Yusuf", role: "Manager IT" },
+    { id: "e2", nip: "K-002", name: "Muhammad Ali Tahir", role: "HR Specialist" },
+    { id: "e3", nip: "K-003", name: "Qodir Fabanyo", role: "Software Engineer" },
+    { id: "e4", nip: "K-004", name: "Rahmania Redjeb", role: "UI/UX Designer" },
+    { id: "e5", nip: "K-005", name: "Ahmad Safi Sau", role: "Staff Keuangan" }
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
 ];
 
 let state = {
     employees: [],
     attendance: [],
+<<<<<<< HEAD
     settings: {
         shiftStart: '08:00',
         shiftTolerance: '08:15',
         shiftEnd: '17:00'
     },
+=======
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     currentTab: 'dashboard',
     selectedReceiptDate: ''
 };
@@ -29,12 +40,18 @@ let state = {
 document.addEventListener('DOMContentLoaded', () => {
     initData();
     initClock();
+<<<<<<< HEAD
     initTheme();
+=======
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     initEventListeners();
     switchTab('dashboard');
     updateDashboard();
     initReceiptTabDefault();
+<<<<<<< HEAD
     initRekapTabDefault();
+=======
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
 });
 
 // Load data from LocalStorage
@@ -56,6 +73,7 @@ function initData() {
         state.attendance = [];
         localStorage.setItem('absen_attendance', JSON.stringify(state.attendance));
     }
+<<<<<<< HEAD
 
     // Load Shift Settings
     const storedSettings = localStorage.getItem('absen_settings');
@@ -68,6 +86,8 @@ function initData() {
     // Fill Settings Input in Dashboard
     document.getElementById('shift-start').value = state.settings.shiftStart;
     document.getElementById('shift-tolerance').value = state.settings.shiftTolerance;
+=======
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
 }
 
 // Save state to LocalStorage
@@ -78,14 +98,18 @@ function saveData(key) {
     if (key === 'attendance' || !key) {
         localStorage.setItem('absen_attendance', JSON.stringify(state.attendance));
     }
+<<<<<<< HEAD
     if (key === 'settings' || !key) {
         localStorage.setItem('absen_settings', JSON.stringify(state.settings));
     }
+=======
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
 }
 
 // Live Clock
 function initClock() {
     const clockEl = document.getElementById('current-datetime');
+<<<<<<< HEAD
     
     function updateClock() {
         const now = new Date();
@@ -93,6 +117,15 @@ function initClock() {
             weekday: 'long', 
             year: 'numeric', 
             month: 'long', 
+=======
+
+    function updateClock() {
+        const now = new Date();
+        const options = {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
             day: 'numeric',
             hour: '2-digit',
             minute: '2-digit',
@@ -101,11 +134,16 @@ function initClock() {
         };
         clockEl.textContent = now.toLocaleDateString('id-ID', options).replace(/\./g, ':');
     }
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     updateClock();
     setInterval(updateClock, 1000);
 }
 
+<<<<<<< HEAD
 // Theme Handling
 function initTheme() {
     const savedTheme = localStorage.getItem('absen_theme');
@@ -152,6 +190,8 @@ function setThemeIconsVisibility(theme) {
     }
 }
 
+=======
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
 // Get Date String (YYYY-MM-DD) based on local timezone
 function getLocalDateString(dateObj = new Date()) {
     const year = dateObj.getFullYear();
@@ -181,15 +221,26 @@ function showToast(message, type = 'success') {
     const container = document.getElementById('toast-container');
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     let icon = '';
     if (type === 'success') icon = '✓';
     else if (type === 'error') icon = '✗';
     else if (type === 'warning') icon = '⚠';
+<<<<<<< HEAD
     
     toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
     container.appendChild(toast);
     
+=======
+
+    toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+    container.appendChild(toast);
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     // Automatically remove after animation completes
     setTimeout(() => {
         toast.remove();
@@ -197,10 +248,17 @@ function showToast(message, type = 'success') {
 }
 
 // ==========================================
+<<<<<<< HEAD
 // NAVIGATION (TAB SWITCHING & LISTENERS)
 // ==========================================
 function initEventListeners() {
     // Desktop Menu items click
+=======
+// NAVIGATION (TAB SWITCHING)
+// ==========================================
+function initEventListeners() {
+    // Menu items click
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     document.querySelectorAll('.sidebar-menu .menu-item').forEach(item => {
         item.addEventListener('click', (e) => {
             const tabId = item.getAttribute('data-tab');
@@ -208,6 +266,7 @@ function initEventListeners() {
         });
     });
 
+<<<<<<< HEAD
     // Mobile Bottom Nav items click
     document.querySelectorAll('.mobile-bottom-nav .nav-item').forEach(item => {
         item.addEventListener('click', (e) => {
@@ -220,6 +279,8 @@ function initEventListeners() {
     document.getElementById('btn-theme-toggle-desktop').addEventListener('click', toggleTheme);
     document.getElementById('btn-theme-toggle-mobile').addEventListener('click', toggleTheme);
 
+=======
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     // Quick Absen Button on header
     document.getElementById('btn-quick-absen').addEventListener('click', () => {
         switchTab('dashboard');
@@ -230,6 +291,7 @@ function initEventListeners() {
     // Form Quick Absen submit
     document.getElementById('form-quick-absen').addEventListener('submit', handleAddAttendance);
 
+<<<<<<< HEAD
     // Tipe Absen form switcher (Masuk vs Keluar)
     document.querySelectorAll('input[name="tipe-absen"]').forEach(radio => {
         radio.addEventListener('change', (e) => {
@@ -261,6 +323,11 @@ function initEventListeners() {
     // Form Karyawan submit
     document.getElementById('form-karyawan').addEventListener('submit', handleSaveKaryawan);
     
+=======
+    // Form Karyawan submit
+    document.getElementById('form-karyawan').addEventListener('submit', handleSaveKaryawan);
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     // Cancel Edit Karyawan
     document.getElementById('btn-cancel-karyawan').addEventListener('click', resetKaryawanForm);
 
@@ -270,12 +337,15 @@ function initEventListeners() {
     // Reset Logs Button
     document.getElementById('btn-reset-logs').addEventListener('click', handleResetLogs);
 
+<<<<<<< HEAD
     // Monthly Rekap Filter
     document.getElementById('filter-rekap-bulan').addEventListener('change', renderRekapBulanan);
 
     // Monthly Rekap Download CSV
     document.getElementById('btn-unduh-rekap').addEventListener('click', exportRekapToCSV);
 
+=======
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     // Receipt Date filter change
     document.getElementById('filter-struk-tanggal').addEventListener('change', (e) => {
         state.selectedReceiptDate = e.target.value;
@@ -299,6 +369,7 @@ function initEventListeners() {
 
 function switchTab(tabId) {
     state.currentTab = tabId;
+<<<<<<< HEAD
     
     // Update Desktop menu buttons visual state
     document.querySelectorAll('.sidebar-menu .menu-item').forEach(item => {
@@ -311,6 +382,11 @@ function switchTab(tabId) {
 
     // Update Mobile bottom nav buttons visual state
     document.querySelectorAll('.mobile-bottom-nav .nav-item').forEach(item => {
+=======
+
+    // Update menu buttons visual state
+    document.querySelectorAll('.sidebar-menu .menu-item').forEach(item => {
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
         if (item.getAttribute('data-tab') === tabId) {
             item.classList.add('active');
         } else {
@@ -323,6 +399,10 @@ function switchTab(tabId) {
         if (panel.id === `tab-${tabId}`) {
             panel.classList.add('active');
         } else {
+<<<<<<< HEAD
+=======
+            panel.classList.remove('remove'); // remove active
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
             panel.classList.remove('active');
         }
     });
@@ -330,7 +410,11 @@ function switchTab(tabId) {
     // Update Header Title
     const titleEl = document.getElementById('page-title');
     const headerBtn = document.getElementById('btn-quick-absen');
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     if (tabId === 'dashboard') {
         titleEl.textContent = 'Dashboard';
         headerBtn.style.display = 'inline-flex';
@@ -339,10 +423,13 @@ function switchTab(tabId) {
         titleEl.textContent = 'Log Absensi';
         headerBtn.style.display = 'inline-flex';
         renderAttendanceLogs();
+<<<<<<< HEAD
     } else if (tabId === 'rekap') {
         titleEl.textContent = 'Rekap Bulanan';
         headerBtn.style.display = 'none';
         renderRekapBulanan();
+=======
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     } else if (tabId === 'karyawan') {
         titleEl.textContent = 'Manajemen Karyawan';
         headerBtn.style.display = 'none';
@@ -355,6 +442,7 @@ function switchTab(tabId) {
 }
 
 // ==========================================
+<<<<<<< HEAD
 // TAB 1: DASHBOARD LOGIC & SHIFTS
 // ==========================================
 function handleSaveShiftSettings() {
@@ -379,14 +467,31 @@ function updateDashboard() {
     
     // Get logs for today
     const todayLogs = state.attendance.filter(log => log.date === todayStr);
+=======
+// TAB 1: DASHBOARD LOGIC
+// ==========================================
+function updateDashboard() {
+    const todayStr = getLocalDateString();
+
+    // Get logs for today
+    const todayLogs = state.attendance.filter(log => log.date === todayStr);
+
+    // Total employees
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     const totalEmployees = state.employees.length;
     document.getElementById('stat-total-karyawan').textContent = totalEmployees;
 
     // Filter counts
     const hadirCount = todayLogs.filter(log => log.status === 'Hadir').length;
     const sakitIzinCount = todayLogs.filter(log => log.status === 'Sakit' || log.status === 'Izin').length;
+<<<<<<< HEAD
 
     // "Belum Absen Masuk" - employees who have no entry in todayLogs
+=======
+    const alpaCount = todayLogs.filter(log => log.status === 'Alpa').length;
+
+    // "Belum Absen" means employees that DO NOT have any log (Hadir/Sakit/Izin/Alpa) today
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     const loggedEmployeeIds = todayLogs.map(log => log.employeeId);
     const belumAbsenEmployees = state.employees.filter(emp => !loggedEmployeeIds.includes(emp.id));
     const belumAbsenCount = belumAbsenEmployees.length;
@@ -396,6 +501,7 @@ function updateDashboard() {
     document.getElementById('stat-sakit-izin').textContent = sakitIzinCount;
     document.getElementById('stat-belum-absen').textContent = belumAbsenCount;
 
+<<<<<<< HEAD
     // Attendance Rate (Hadir / Total Employees)
     let rate = 0;
     if (totalEmployees > 0) {
@@ -403,11 +509,24 @@ function updateDashboard() {
     }
     document.getElementById('attendance-percentage').textContent = `${rate}%`;
     
+=======
+    // Update attendance rate percentage
+    let rate = 0;
+    if (totalEmployees > 0) {
+        // Attendance rate counts present + sick/permit as valid statuses, or just present?
+        // Let's count 'Hadir' (present) as the primary attendance percentage
+        rate = Math.round((hadirCount / totalEmployees) * 100);
+    }
+
+    document.getElementById('attendance-percentage').textContent = `${rate}%`;
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     // Update SVG Progress Ring
     const circle = document.getElementById('progress-ring-value');
     const radius = circle.r.baseVal.value;
     const circumference = radius * 2 * Math.PI;
     circle.style.strokeDasharray = `${circumference} ${circumference}`;
+<<<<<<< HEAD
     
     const offset = circumference - (rate / 100) * circumference;
     circle.style.strokeDashoffset = offset;
@@ -415,13 +534,27 @@ function updateDashboard() {
     // Update Dashboard "Siapa yang belum absen masuk?"
     const container = document.getElementById('container-belum-absen');
     const badgeCount = document.getElementById('badge-belum-absen-count');
+=======
+
+    const offset = circumference - (rate / 100) * circumference;
+    circle.style.strokeDashoffset = offset;
+
+    // Update Minimallist "Siapa yang belum absen"
+    const container = document.getElementById('container-belum-absen');
+    const badgeCount = document.getElementById('badge-belum-absen-count');
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     badgeCount.textContent = `${belumAbsenCount} Orang`;
 
     if (belumAbsenCount === 0) {
         container.innerHTML = `
             <div class="empty-state">
                 <div class="empty-icon text-emerald">✓</div>
+<<<<<<< HEAD
                 <p>Hebat! Semua karyawan telah absen masuk hari ini.</p>
+=======
+                <p>Hebat! Semua karyawan telah mencatatkan kehadirannya hari ini.</p>
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
             </div>
         `;
     } else {
@@ -436,6 +569,7 @@ function updateDashboard() {
         `).join('');
     }
 
+<<<<<<< HEAD
     // Refresh Quick Absen Select Options
     updateEmployeeSelectOptions();
 }
@@ -481,21 +615,50 @@ function quickSelectEmployee(empId) {
     const selectEl = document.getElementById('select-karyawan');
     selectEl.value = empId;
     selectEl.focus();
+=======
+    // Update Dropdown Karyawan in form
+    const selectEl = document.getElementById('select-karyawan');
+    selectEl.innerHTML = '<option value="" disabled selected>-- Pilih Karyawan --</option>';
+
+    belumAbsenEmployees.forEach(emp => {
+        const option = document.createElement('option');
+        option.value = emp.id;
+        option.textContent = `${emp.name} (${emp.nip} - ${emp.role})`;
+        selectEl.appendChild(option);
+    });
+}
+
+function quickSelectEmployee(empId) {
+    const selectEl = document.getElementById('select-karyawan');
+    selectEl.value = empId;
+    // Focus on select or status
+    selectEl.focus();
+    // Scroll to quick absen panel
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     document.getElementById('quick-absen-panel').scrollIntoView({ behavior: 'smooth' });
 }
 
 function handleAddAttendance(e) {
     e.preventDefault();
+<<<<<<< HEAD
     
     const tipeAbsen = document.querySelector('input[name="tipe-absen"]:checked').value;
     const empId = document.getElementById('select-karyawan').value;
     const note = document.getElementById('absen-keterangan').value.trim();
     
+=======
+
+    const empId = document.getElementById('select-karyawan').value;
+    const status = document.querySelector('input[name="status-kehadiran"]:checked').value;
+    const note = document.getElementById('absen-keterangan').value.trim();
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     if (!empId) {
         showToast('Silakan pilih karyawan terlebih dahulu!', 'error');
         return;
     }
 
+<<<<<<< HEAD
     const todayStr = getLocalDateString();
     const now = new Date();
     const currentTimeStr = getLocalTimeString(now);
@@ -577,6 +740,46 @@ function handleAddAttendance(e) {
     document.getElementById('form-group-mode-kerja').style.display = 'block';
     
     updateDashboard();
+=======
+    const employee = state.employees.find(emp => emp.id === empId);
+    if (!employee) {
+        showToast('Karyawan tidak ditemukan!', 'error');
+        return;
+    }
+
+    const todayStr = getLocalDateString();
+
+    // Check double entry just in case
+    const alreadyLogged = state.attendance.some(log => log.date === todayStr && log.employeeId === empId);
+    if (alreadyLogged) {
+        showToast('Karyawan ini sudah absen hari ini!', 'warning');
+        return;
+    }
+
+    // Create log
+    const now = new Date();
+    const newLog = {
+        id: 'log_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
+        date: todayStr,
+        time: getLocalTimeString(now),
+        employeeId: empId,
+        nip: employee.nip,
+        name: employee.name,
+        role: employee.role,
+        status: status,
+        note: note
+    };
+
+    state.attendance.push(newLog);
+    saveData('attendance');
+
+    // Reset Form
+    document.getElementById('form-quick-absen').reset();
+    document.querySelector('input[name="status-kehadiran"][value="Hadir"]').checked = true;
+
+    updateDashboard();
+    showToast(`Absensi ${employee.name} (${status}) berhasil disimpan!`, 'success');
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
 }
 
 // ==========================================
@@ -585,6 +788,7 @@ function handleAddAttendance(e) {
 function renderAttendanceLogs() {
     const tbody = document.getElementById('tbody-logs');
     const searchVal = document.getElementById('search-log').value.toLowerCase();
+<<<<<<< HEAD
     const todayStr = getLocalDateString();
     
     let filteredLogs = state.attendance.filter(log => log.date === todayStr);
@@ -592,18 +796,37 @@ function renderAttendanceLogs() {
     if (searchVal) {
         filteredLogs = filteredLogs.filter(log => 
             log.name.toLowerCase().includes(searchVal) || 
+=======
+
+    const todayStr = getLocalDateString();
+
+    // Filter for today and search term
+    let filteredLogs = state.attendance.filter(log => log.date === todayStr);
+
+    if (searchVal) {
+        filteredLogs = filteredLogs.filter(log =>
+            log.name.toLowerCase().includes(searchVal) ||
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
             log.nip.toLowerCase().includes(searchVal) ||
             log.role.toLowerCase().includes(searchVal)
         );
     }
 
     // Sort by log time descending
+<<<<<<< HEAD
     filteredLogs.sort((a, b) => b.clockIn.localeCompare(a.clockIn));
+=======
+    filteredLogs.sort((a, b) => b.time.localeCompare(a.time));
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
 
     if (filteredLogs.length === 0) {
         tbody.innerHTML = `
             <tr>
+<<<<<<< HEAD
                 <td colspan="8" class="text-center py-8 opacity-50">
+=======
+                <td colspan="7" class="text-center py-8 opacity-50">
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
                     ${searchVal ? 'Pencarian tidak ditemukan.' : 'Belum ada data absensi tercatat hari ini.'}
                 </td>
             </tr>
@@ -612,6 +835,7 @@ function renderAttendanceLogs() {
     }
 
     tbody.innerHTML = filteredLogs.map(log => {
+<<<<<<< HEAD
         let statusBadgeClass = 'bg-rose';
         if (log.status === 'Hadir') {
             statusBadgeClass = log.isLate ? 'bg-amber' : 'bg-emerald';
@@ -624,15 +848,28 @@ function renderAttendanceLogs() {
         let workModeBadgeClass = 'bg-outline';
         if (log.workMode === 'WFO') workModeBadgeClass = 'bg-blue';
         if (log.workMode === 'WFH') workModeBadgeClass = 'bg-emerald';
+=======
+        let statusBadgeClass = '';
+        if (log.status === 'Hadir') statusBadgeClass = 'bg-emerald';
+        else if (log.status === 'Sakit') statusBadgeClass = 'bg-amber';
+        else if (log.status === 'Izin') statusBadgeClass = 'bg-blue';
+        else if (log.status === 'Alpa') statusBadgeClass = 'bg-rose';
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
 
         return `
             <tr>
                 <td class="font-bold">${log.nip}</td>
                 <td>${log.name}</td>
+<<<<<<< HEAD
                 <td class="font-mono">${log.clockIn}</td>
                 <td>${log.status === 'Hadir' ? clockOutDisplay : '-'}</td>
                 <td><span class="badge ${statusBadgeClass}">${statusDisplay}</span></td>
                 <td>${log.status === 'Hadir' ? `<span class="badge ${workModeBadgeClass}">${log.workMode}</span>` : '-'}</td>
+=======
+                <td>${log.role}</td>
+                <td class="font-mono">${log.time}</td>
+                <td><span class="badge ${statusBadgeClass}">${log.status}</span></td>
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
                 <td class="opacity-75">${log.note || '-'}</td>
                 <td class="text-right">
                     <button onclick="deleteAttendanceLog('${log.id}')" class="btn btn-outline-rose btn-xs">
@@ -645,10 +882,17 @@ function renderAttendanceLogs() {
 }
 
 function deleteAttendanceLog(logId) {
+<<<<<<< HEAD
     if (confirm('Apakah Anda yakin ingin menghapus catatan absensi ini?')) {
         state.attendance = state.attendance.filter(log => log.id !== logId);
         saveData('attendance');
         
+=======
+    if (confirm('Apakah Anda yakin ingin menghapus catatan absensi ini? Karyawan akan dikembalikan ke daftar belum absen.')) {
+        state.attendance = state.attendance.filter(log => log.id !== logId);
+        saveData('attendance');
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
         renderAttendanceLogs();
         updateDashboard();
         showToast('Catatan absensi berhasil dihapus.', 'success');
@@ -658,16 +902,27 @@ function deleteAttendanceLog(logId) {
 function handleResetLogs() {
     const todayStr = getLocalDateString();
     const todayLogs = state.attendance.filter(log => log.date === todayStr);
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     if (todayLogs.length === 0) {
         showToast('Tidak ada logs absensi hari ini yang perlu di-reset.', 'warning');
         return;
     }
 
+<<<<<<< HEAD
     if (confirm('PERINGATAN: Apakah Anda yakin me-reset SEMUA log absensi hari ini?')) {
         state.attendance = state.attendance.filter(log => log.date !== todayStr);
         saveData('attendance');
         
+=======
+    if (confirm('PERINGATAN: Apakah Anda yakin ingin me-reset SEMUA log absensi hari ini? Tindakan ini tidak bisa dibatalkan.')) {
+        state.attendance = state.attendance.filter(log => log.date !== todayStr);
+        saveData('attendance');
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
         renderAttendanceLogs();
         updateDashboard();
         showToast('Semua absensi hari ini berhasil di-reset.', 'success');
@@ -675,6 +930,7 @@ function handleResetLogs() {
 }
 
 // ==========================================
+<<<<<<< HEAD
 // TAB 3: REKAP BULANAN LOGIC
 // ==========================================
 function initRekapTabDefault() {
@@ -770,11 +1026,18 @@ function exportRekapToCSV() {
 
 // ==========================================
 // TAB 4: KARYAWAN MANAGEMENT LOGIC
+=======
+// TAB 3: KARYAWAN MANAGEMENT LOGIC
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
 // ==========================================
 function renderEmployees() {
     const tbody = document.getElementById('tbody-karyawan');
     const badgeCount = document.getElementById('badge-total-karyawan');
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     badgeCount.textContent = `${state.employees.length} Orang`;
 
     if (state.employees.length === 0) {
@@ -788,6 +1051,10 @@ function renderEmployees() {
         return;
     }
 
+<<<<<<< HEAD
+=======
+    // Sort by NIP or ID
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     const sortedEmployees = [...state.employees].sort((a, b) => a.nip.localeCompare(b.nip));
 
     tbody.innerHTML = sortedEmployees.map(emp => `
@@ -813,18 +1080,35 @@ function handleSaveKaryawan(e) {
     const name = document.getElementById('karyawan-nama').value.trim();
     const role = document.getElementById('karyawan-jabatan').value.trim();
 
+<<<<<<< HEAD
     const isNipExists = state.employees.some(emp => emp.nip.toLowerCase() === nip.toLowerCase() && emp.id !== editId);
     if (isNipExists) {
         showToast(`NIP "${nip}" sudah terdaftar!`, 'error');
+=======
+    // Validasi NIP duplikat
+    const isNipExists = state.employees.some(emp => emp.nip.toLowerCase() === nip.toLowerCase() && emp.id !== editId);
+    if (isNipExists) {
+        showToast(`NIP "${nip}" sudah terdaftar untuk karyawan lain!`, 'error');
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
         return;
     }
 
     if (editId) {
+<<<<<<< HEAD
         const empIndex = state.employees.findIndex(emp => emp.id === editId);
         if (empIndex > -1) {
             state.employees[empIndex] = { ...state.employees[empIndex], nip, name, role };
             
             // Sync today logs names/details
+=======
+        // Edit Mode
+        const empIndex = state.employees.findIndex(emp => emp.id === editId);
+        if (empIndex > -1) {
+            // Update employee
+            state.employees[empIndex] = {...state.employees[empIndex], nip, name, role };
+
+            // Sync current logs of today (so the names in the current view match if changed)
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
             const todayStr = getLocalDateString();
             state.attendance.forEach((log, idx) => {
                 if (log.employeeId === editId && log.date === todayStr) {
@@ -838,6 +1122,10 @@ function handleSaveKaryawan(e) {
             showToast(`Data karyawan ${name} berhasil diperbarui!`, 'success');
         }
     } else {
+<<<<<<< HEAD
+=======
+        // Add Mode
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
         const newEmp = {
             id: 'emp_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
             nip,
@@ -866,7 +1154,12 @@ function editEmployee(empId) {
 
     document.getElementById('btn-submit-karyawan').querySelector('span').textContent = 'Simpan';
     document.getElementById('btn-cancel-karyawan').style.display = 'inline-flex';
+<<<<<<< HEAD
     
+=======
+
+    // Focus first field
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     document.getElementById('karyawan-nama').focus();
 }
 
@@ -874,16 +1167,29 @@ function deleteEmployee(empId) {
     const employee = state.employees.find(emp => emp.id === empId);
     if (!employee) return;
 
+<<<<<<< HEAD
     if (confirm(`Apakah Anda yakin menghapus karyawan "${employee.name}"? Semua log kehadirannya akan dihapus.`)) {
         state.employees = state.employees.filter(emp => emp.id !== empId);
         saveData('employees');
 
+=======
+    if (confirm(`Apakah Anda yakin ingin menghapus karyawan "${employee.name}"? Semua log absensi karyawan ini di masa lalu juga akan dihapus.`)) {
+        // Remove employee
+        state.employees = state.employees.filter(emp => emp.id !== empId);
+        saveData('employees');
+
+        // Clean up attendance logs
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
         state.attendance = state.attendance.filter(log => log.employeeId !== empId);
         saveData('attendance');
 
         renderEmployees();
         updateDashboard();
+<<<<<<< HEAD
         showToast(`Karyawan ${employee.name} berhasil dihapus.`, 'success');
+=======
+        showToast(`Karyawan ${employee.name} beserta log absensinya telah dihapus.`, 'success');
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     }
 }
 
@@ -896,7 +1202,11 @@ function resetKaryawanForm() {
 }
 
 // ==========================================
+<<<<<<< HEAD
 // TAB 5: LAPORAN CETAK & GENERATOR LOGIC
+=======
+// TAB 4: STRUK HARIAN & GENERATOR LOGIC
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
 // ==========================================
 function initReceiptTabDefault() {
     const todayStr = getLocalDateString();
@@ -906,19 +1216,34 @@ function initReceiptTabDefault() {
 
 function renderReceipt() {
     const receiptDate = state.selectedReceiptDate || getLocalDateString();
+<<<<<<< HEAD
     
     document.getElementById('receipt-date').textContent = `TANGGAL LAPORAN: ${formatIndoDate(receiptDate)}`;
     
+=======
+
+    // Date displays
+    document.getElementById('receipt-date').textContent = `TANGGAL LAPORAN: ${formatIndoDate(receiptDate)}`;
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     // Get logs for the selected date
     const dateLogs = state.attendance.filter(log => log.date === receiptDate);
     const totalEmployees = state.employees.length;
 
+<<<<<<< HEAD
     // Filter counts
+=======
+    // Filter counts for statistics
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     const hadirCount = dateLogs.filter(log => log.status === 'Hadir').length;
     const sakitCount = dateLogs.filter(log => log.status === 'Sakit').length;
     const izinCount = dateLogs.filter(log => log.status === 'Izin').length;
     const alpaCount = dateLogs.filter(log => log.status === 'Alpa').length;
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     const loggedEmployeeIds = dateLogs.map(log => log.employeeId);
     const belumAbsenEmployees = state.employees.filter(emp => !loggedEmployeeIds.includes(emp.id));
     const belumCount = belumAbsenEmployees.length;
@@ -931,7 +1256,11 @@ function renderReceipt() {
     document.getElementById('receipt-stat-alpa').textContent = alpaCount;
     document.getElementById('receipt-stat-belum').textContent = belumCount;
 
+<<<<<<< HEAD
     // Update "Belum Absen Masuk Hari Ini" section on Receipt
+=======
+    // Update "Belum Absen Hari Ini" section on Receipt
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     const belumListEl = document.getElementById('receipt-list-belum');
     if (belumCount === 0) {
         belumListEl.innerHTML = '<div class="receipt-row opacity-75"><span>- NIHIL -</span></div>';
@@ -947,36 +1276,63 @@ function renderReceipt() {
     // Update "Output Keseluruhan (Log)" section on Receipt
     const semuaListEl = document.getElementById('receipt-list-semua');
     if (dateLogs.length === 0) {
+<<<<<<< HEAD
         semuaListEl.innerHTML = '<div class="receipt-row opacity-75 text-center" style="grid-column: span 3; display:block;"><span>BELUM ADA DATA ABSEN</span></div>';
     } else {
         const sortedLogs = [...dateLogs].sort((a, b) => a.clockIn.localeCompare(b.clockIn));
         semuaListEl.innerHTML = sortedLogs.map(log => {
+=======
+        semuaListEl.innerHTML = '<div class="receipt-row opacity-75 text-center" style="grid-column: span 3; display:block;"><span>BELUM ADA DATA</span></div>';
+    } else {
+        // Sort logs by time
+        const sortedLogs = [...dateLogs].sort((a, b) => a.time.localeCompare(b.time));
+        semuaListEl.innerHTML = sortedLogs.map(log => {
+            // Get single letter representation for status
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
             let stsLetter = 'H';
             if (log.status === 'Sakit') stsLetter = 'S';
             else if (log.status === 'Izin') stsLetter = 'I';
             else if (log.status === 'Alpa') stsLetter = 'A';
 
+<<<<<<< HEAD
             let modeLetter = log.status === 'Hadir' ? log.workMode : '-';
             let clockOutTime = log.clockOut || 'Belum Pulang';
             
             // Format name NIP
             let nameDisplay = log.name;
             if (nameDisplay.length > 20) nameDisplay = nameDisplay.substring(0, 18) + '..';
+=======
+            // Show name and status
+            let nameDisplay = log.name;
+            if (nameDisplay.length > 22) nameDisplay = nameDisplay.substring(0, 20) + '..';
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
 
             return `
                 <div class="receipt-table-row">
                     <span>${nameDisplay} (${log.nip})</span>
+<<<<<<< HEAD
                     <span>${log.clockIn} - ${clockOutTime}</span>
                     <span class="text-right">${stsLetter} | ${modeLetter}</span>
+=======
+                    <span>${log.time}</span>
+                    <span class="text-right">${stsLetter}</span>
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
                 </div>
             `;
         }).join('');
     }
 
+<<<<<<< HEAD
     // Update Print details & Signature Date
     const now = new Date();
     document.getElementById('receipt-time').textContent = `TANGGAL CETAK  : ${formatIndoDate(getLocalDateString())} | ${getLocalTimeString(now)} WIB`;
     
+=======
+    // Update Print details, dynamic Signature Date, & Document Code
+    const now = new Date();
+    document.getElementById('receipt-time').textContent = `TANGGAL CETAK  : ${formatIndoDate(getLocalDateString())} | ${getLocalTimeString(now)} WIB`;
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     const signatureDateEl = document.getElementById('signature-date');
     if (signatureDateEl) {
         const [year, month, day] = receiptDate.split('-');
@@ -984,7 +1340,11 @@ function renderReceipt() {
         const options = { day: 'numeric', month: 'long', year: 'numeric' };
         signatureDateEl.textContent = dateObj.toLocaleDateString('id-ID', options);
     }
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     // Barcode formatting: ABS-YYYYMMDD-COUNT
     const dateFormatted = receiptDate.replace(/-/g, '');
     const barcodeStr = `ABS-${dateFormatted}-${dateLogs.length}`;
@@ -1001,11 +1361,16 @@ function generateReceiptText() {
     const sakitCount = dateLogs.filter(log => log.status === 'Sakit').length;
     const izinCount = dateLogs.filter(log => log.status === 'Izin').length;
     const alpaCount = dateLogs.filter(log => log.status === 'Alpa').length;
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     const loggedEmployeeIds = dateLogs.map(log => log.employeeId);
     const belumAbsenEmployees = state.employees.filter(emp => !loggedEmployeeIds.includes(emp.id));
     const belumCount = belumAbsenEmployees.length;
 
+<<<<<<< HEAD
     const lineSeparator = "===================================================================================\n";
     const thinSeparator = "-----------------------------------------------------------------------------------\n";
     
@@ -1021,11 +1386,32 @@ function generateReceiptText() {
     const timeFormatted = `${getLocalTimeString(now)}:${String(now.getSeconds()).padStart(2, '0')}`;
     txt += `Tanggal Cetak   : ${formatIndoDate(getLocalDateString())} | ${timeFormatted} WIB\n`;
     
+=======
+    const lineSeparator = "====================================================================\n";
+    const thinSeparator = "--------------------------------------------------------------------\n";
+
+    let txt = "";
+    txt += lineSeparator;
+    txt += "                     LAPORAN KEHADIRAN HARIAN                       \n";
+    txt += "                          PT. BADAR JAYA                            \n";
+    txt += "        Gedung Badar Tower Lt. 5, Jakarta | Telp: (021) 555-0999    \n";
+    txt += lineSeparator;
+    txt += `Tanggal Laporan : ${formatIndoDate(receiptDate)}\n`;
+
+    const now = new Date();
+    const timeFormatted = `${getLocalTimeString(now)}:${String(now.getSeconds()).padStart(2, '0')}`;
+    txt += `Tanggal Cetak   : ${formatIndoDate(getLocalDateString())} | ${timeFormatted} WIB\n`;
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     const dateFormatted = receiptDate.replace(/-/g, '');
     const barcodeStr = `ABS-${dateFormatted}-${dateLogs.length}`;
     txt += `Kode Dokumen    : ${barcodeStr}\n`;
     txt += thinSeparator;
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     txt += "RINGKASAN KEHADIRAN KARYAWAN:\n";
     txt += `- Total Karyawan      : ${totalEmployees} Orang\n`;
     txt += `- Hadir (Present)     : ${hadirCount} Orang\n`;
@@ -1034,10 +1420,17 @@ function generateReceiptText() {
     txt += `- Alpa (Absent)       : ${alpaCount} Orang\n`;
     txt += `- Belum Absen         : ${belumCount} Orang\n`;
     txt += thinSeparator;
+<<<<<<< HEAD
     
     txt += "DAFTAR KARYAWAN BELUM ABSEN MASUK:\n";
     if (belumCount === 0) {
         txt += "- NIHIL (Semua Karyawan Telah Absen Masuk) -\n";
+=======
+
+    txt += "DAFTAR KARYAWAN BELUM ABSEN:\n";
+    if (belumCount === 0) {
+        txt += "- NIHIL (Semua Karyawan Telah Absen) -\n";
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     } else {
         belumAbsenEmployees.forEach((emp, idx) => {
             const num = `${idx + 1}.`.padEnd(4);
@@ -1047,6 +1440,7 @@ function generateReceiptText() {
         });
     }
     txt += thinSeparator;
+<<<<<<< HEAD
     
     txt += "DAFTAR LOG KEHADIRAN (OUTPUT KESELURUHAN):\n";
     txt += `No.  NIP        Nama Karyawan             Masuk   Pulang        Status   Mode   Keterangan\n`;
@@ -1056,11 +1450,23 @@ function generateReceiptText() {
         txt += "                      TIDAK ADA LOG KEHADIRAN UNTUK HARI INI                       \n";
     } else {
         const sortedLogs = [...dateLogs].sort((a, b) => a.clockIn.localeCompare(b.clockIn));
+=======
+
+    txt += "DAFTAR LOG KEHADIRAN (OUTPUT KESELURUHAN):\n";
+    txt += `No.  NIP        Nama Karyawan             Jam    Status   Keterangan\n`;
+    txt += "--------------------------------------------------------------------\n";
+
+    if (dateLogs.length === 0) {
+        txt += "              TIDAK ADA LOG KEHADIRAN UNTUK HARI INI                \n";
+    } else {
+        const sortedLogs = [...dateLogs].sort((a, b) => a.time.localeCompare(b.time));
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
         sortedLogs.forEach((log, idx) => {
             const num = `${idx + 1}.`.padEnd(5);
             let nameDisplay = log.name;
             if (nameDisplay.length > 24) nameDisplay = nameDisplay.substring(0, 22) + "..";
 
+<<<<<<< HEAD
             let clockOutTime = log.clockOut || "Belum Pulang";
             let statusText = log.isLate ? "Late" : log.status;
             let noteDisplay = log.note || "-";
@@ -1072,16 +1478,35 @@ function generateReceiptText() {
     
     txt += lineSeparator;
     
+=======
+            let noteDisplay = log.note || "-";
+            if (noteDisplay.length > 20) noteDisplay = noteDisplay.substring(0, 18) + "..";
+
+            txt += `${num}${log.nip.padEnd(11)}${nameDisplay.padEnd(26)}${log.time.padEnd(7)}${log.status.padEnd(9)}${noteDisplay}\n`;
+        });
+    }
+
+    txt += lineSeparator;
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     // Formatting Indonesian signature date
     const [year, month, day] = receiptDate.split('-');
     const dateObj = new Date(year, month - 1, day);
     const indoOptions = { day: 'numeric', month: 'long', year: 'numeric' };
     const formattedIndoLongDate = dateObj.toLocaleDateString('id-ID', indoOptions);
+<<<<<<< HEAD
     
     txt += `                                                   Jakarta, ${formattedIndoLongDate}\n`;
     txt += `                                                   Mengetahui,\n`;
     txt += `                                                   Kepala Personalia\n\n\n\n`;
     txt += `                                                   ( _____________________ )\n`;
+=======
+
+    txt += `                                           Jakarta, ${formattedIndoLongDate}\n`;
+    txt += `                                           Mengetahui,\n`;
+    txt += `                                           Kepala Personalia\n\n\n\n`;
+    txt += `                                           ( _____________________ )\n`;
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     txt += lineSeparator;
 
     return txt;
@@ -1116,6 +1541,10 @@ function downloadReceiptAsPdf() {
     if (typeof html2pdf !== 'undefined') {
         showToast('Sedang membuat file PDF...', 'warning');
         
+<<<<<<< HEAD
+=======
+        // Configuration options for html2pdf
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
         const opt = {
             margin:       [15, 15, 15, 15], // 15mm margins
             filename:     `Laporan_Kehadiran_${receiptDate}.pdf`,
@@ -1124,6 +1553,10 @@ function downloadReceiptAsPdf() {
             jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
         };
         
+<<<<<<< HEAD
+=======
+        // Generate PDF and Save
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
         html2pdf().set(opt).from(element).save()
             .then(() => {
                 showToast(`Laporan PDF tanggal ${formatIndoDate(receiptDate)} berhasil diunduh!`, 'success');
@@ -1134,6 +1567,10 @@ function downloadReceiptAsPdf() {
                 window.print();
             });
     } else {
+<<<<<<< HEAD
+=======
+        // Fallback if the script failed to load (offline or CDN blocked)
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
         showToast('Fitur unduh PDF instan memerlukan internet. Membuka dialog cetak browser (pilih "Simpan sebagai PDF").', 'warning');
         setTimeout(() => {
             window.print();
@@ -1148,6 +1585,7 @@ function downloadReceiptAsPdf() {
 // Export state as a downloadable JSON file
 function exportDataToJSON() {
     const dataStr = JSON.stringify({
+<<<<<<< HEAD
         version: "1.1",
         exportDate: new Date().toISOString(),
         settings: state.settings,
@@ -1159,14 +1597,34 @@ function exportDataToJSON() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     
+=======
+        version: "1.0",
+        exportDate: new Date().toISOString(),
+        employees: state.employees,
+        attendance: state.attendance
+    }, null, 2);
+
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     link.href = url;
     link.download = `backup_absensi_perusahaan_${getLocalDateString()}.json`;
     document.body.appendChild(link);
     link.click();
+<<<<<<< HEAD
     
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
     
+=======
+
+    // Clean up
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
     showToast('Seluruh data absensi & karyawan berhasil diekspor!', 'success');
 }
 
@@ -1179,11 +1637,17 @@ function importDataFromJSON(e) {
     reader.onload = function(evt) {
         try {
             const data = JSON.parse(evt.target.result);
+<<<<<<< HEAD
             
+=======
+
+            // Basic structure validation
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
             if (!data.employees || !Array.isArray(data.employees) || !data.attendance || !Array.isArray(data.attendance)) {
                 throw new Error("Format file cadangan tidak valid!");
             }
 
+<<<<<<< HEAD
             if (confirm(`Apakah Anda yakin ingin memulihkan data?`)) {
                 state.employees = data.employees;
                 state.attendance = data.attendance;
@@ -1200,12 +1664,30 @@ function importDataFromJSON(e) {
                 initReceiptTabDefault();
                 initRekapTabDefault();
                 
+=======
+            if (confirm(`Apakah Anda yakin ingin memulihkan data? Ini akan menimpa seluruh data karyawan (${data.employees.length} orang) dan log absensi (${data.attendance.length} record) saat ini.`)) {
+                state.employees = data.employees;
+                state.attendance = data.attendance;
+
+                saveData('employees');
+                saveData('attendance');
+
+                // Refresh active tab views
+                switchTab(state.currentTab);
+                initReceiptTabDefault();
+
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
                 showToast('Data berhasil dipulihkan dari file cadangan!', 'success');
             }
         } catch (err) {
             showToast(`Gagal mengimpor data: ${err.message}`, 'error');
         }
+<<<<<<< HEAD
         
+=======
+
+        // Reset file input value so same file can be selected again
+>>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
         e.target.value = '';
     };
     reader.readAsText(file);
