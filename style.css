@@ -1301,7 +1301,6 @@ input[type="date"]:focus {
         border-top: 1px solid #000000 !important;
         padding-top: 3px !important;
     }
-<<<<<<< HEAD
 }
 
 /* ==========================================
@@ -1563,6 +1562,4 @@ body:not(.light-theme) .moon-icon {
         font-size: 0.8rem !important;
         white-space: nowrap; /* Keep table clean and scrollable */
     }
-=======
->>>>>>> b36843189a9040a0ef87a4c38d83e96db8cdeaeb
 }
